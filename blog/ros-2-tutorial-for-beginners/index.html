@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 tutorial for beginners · Radian Labs Blog</title>
+<meta name="description" content="Learn ROS 2 from scratch: nodes, topics, services, actions and parameters, with a complete first publisher and subscriber in Python, explained line by line.">
+<link rel="canonical" href="https://radian-labs-academy.github.io/blog/ros-2-tutorial-for-beginners/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radian Labs">
+<meta property="og:title" content="ROS 2 tutorial for beginners · Radian Labs Blog">
+<meta property="og:description" content="Learn ROS 2 from scratch: nodes, topics, services, actions and parameters, with a complete first publisher and subscriber in Python, explained line by line.">
+<meta property="og:url" content="https://radian-labs-academy.github.io/blog/ros-2-tutorial-for-beginners/">
+<meta property="og:image" content="https://radian-labs-academy.github.io/media/intro-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf6ec">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 tutorial for beginners: your first robot program, explained properly","description":"Learn ROS 2 from scratch: nodes, topics, services, actions and parameters, with a complete first publisher and subscriber in Python.","author":{"@type":"Person","name":"Siddharth U"},"publisher":{"@type":"Organization","name":"Radian Labs"},"datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":"https://radian-labs-academy.github.io/blog/ros-2-tutorial-for-beginners/","image":"https://radian-labs-academy.github.io/media/intro-poster.jpg"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in top-in">
+    <a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a>
+    <nav id="navigation" aria-label="Main"><a href="/#courses">Paths</a><a href="/courses">Courses</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/#pricing">Pricing</a><a href="/contact">Contact</a></nav>
+    <div class="top-right">
+      
+      <a class="btn btn-coral btn-sm" href="/join" data-join><span>Join<span class="join-price"> for $2</span><span class="join-period">/year</span></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="border-top:0"><div class="in article-wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / <span aria-current="page">ROS 2 tutorial for beginners</span></nav>
+<p class="post-meta"><time datetime="2026-12-31">31 December 2026</time><span class="post-cat">ROS 2</span><span>6 min read</span><span>By Siddharth U</span></p>
+<h1>ROS 2 tutorial for beginners: your first robot program, explained properly</h1>
+<p class="lead">If you want to learn ROS 2, start here. This tutorial explains what ROS 2 is, the five ideas the whole system is built on, and then walks through a complete first program — a publisher and a subscriber in Python — line by line, so nothing is magic.</p>
+<div class="prose">
+<h2>What is ROS 2, really?</h2>
+<p>ROS 2 — the Robot Operating System, second generation — is not an operating system in the Windows or Linux sense. It is a set of libraries and tools that let the many programs inside a robot talk to each other reliably. A real robot is never one program. One program reads the camera, another estimates where the robot is, another plans a path, another drives the wheels, and another watches for emergencies. ROS 2 gives those programs a common language, a way to discover each other, and tools to inspect, record and replay everything they say.</p>
+<p>That is why ROS 2 appears in job descriptions from warehouse robotics to humanoids: once you can structure a robot as communicating programs, you can swap a simulator for real hardware, replace a classical planner with a learned policy, and debug each part on its own. Our <a href="/paths/physical-ai-engineering">Physical AI Engineering path</a> teaches ROS 2 from your first lines of Python, and the <a href="/courses/robot-essentials-ros-2-and-the-maths-you-need">Robot Essentials course</a> covers the foundations in depth.</p>
+<h2>The five ideas everything is built on</h2>
+<h3>1. Nodes — one job each</h3>
+<p>A <strong>node</strong> is a single program with a single responsibility: <code>camera_driver</code>, <code>path_planner</code>, <code>wheel_controller</code>. Small nodes are easy to test, restart and replace. If you remember one design rule from this tutorial, make it this: one node, one job.</p>
+<h3>2. Topics — streams of data</h3>
+<p>Nodes publish messages on named <strong>topics</strong>, and any node can subscribe. A lidar node publishes scans on <code>/scan</code>; mapping, obstacle avoidance and visualisation all subscribe to the same stream without knowing each other exists. Topics are for continuous data: sensor readings, poses, velocity commands.</p>
+<h3>3. Services — ask, and get an answer</h3>
+<p>A <strong>service</strong> is a request and a response: “reset the map”, “give me the current battery level”. Use services for quick, one-off questions — not for long tasks, because the caller waits.</p>
+<h3>4. Actions — long tasks with feedback</h3>
+<p>An <strong>action</strong> is for goals that take time: “drive to the kitchen”, “pick up the cup”. The robot reports progress as it goes, and the goal can be cancelled. Navigation and arm movements are almost always actions.</p>
+<h3>5. Parameters — settings without recompiling</h3>
+<p><strong>Parameters</strong> are named values a node exposes — a maximum speed, a camera frame rate — that you can inspect and change while the robot runs. They turn hard-coded guesses into experiments you can tune.</p>
+<h2>Your first ROS 2 program</h2>
+<p>You need an Ubuntu computer with ROS 2 installed (the current long-term-support release is the right choice for learning). Create a workspace, then a Python package:</p>
+<pre><code>mkdir -p ~/ros2_ws/src &amp;&amp; cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_python first_steps
+cd ~/ros2_ws &amp;&amp; colcon build &amp;&amp; source install/setup.bash</code></pre>
+<p>Now the publisher. It creates a node, a topic called <code>chatter</code>, and a timer that sends a message twice a second:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class Talker(Node):
+    def __init__(self):
+        super().__init__('talker')
+        self.pub = self.create_publisher(String, 'chatter', 10)
+        self.count = 0
+        self.create_timer(0.5, self.tick)
+
+    def tick(self):
+        msg = String()
+        msg.data = f'Hello from Radian Labs: {self.count}'
+        self.pub.publish(msg)
+        self.get_logger().info(f'Publishing: {msg.data}')
+        self.count += 1
+
+def main():
+    rclpy.init()
+    rclpy.spin(Talker())
+    rclpy.shutdown()</code></pre>
+<p>Three things to notice. <code>rclpy</code> is the Python client library — your door into ROS 2. The number <code>10</code> is the queue depth: how many messages to hold if a subscriber is slow. And <code>spin</code> is what keeps the node alive, waiting for timers and messages. Almost every ROS 2 Python program you will ever write has this same skeleton.</p>
+<p>The subscriber is the mirror image — a node that listens on the same topic:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class Listener(Node):
+    def __init__(self):
+        super().__init__('listener')
+        self.create_subscription(String, 'chatter', self.on_msg, 10)
+
+    def on_msg(self, msg):
+        self.get_logger().info(f'I heard: {msg.data}')
+
+def main():
+    rclpy.init()
+    rclpy.spin(Listener())
+    rclpy.shutdown()</code></pre>
+<p>Register both as entry points in the package’s <code>setup.py</code>, rebuild with <code>colcon build</code>, and run them in two terminals with <code>ros2 run first_steps talker</code> and <code>ros2 run first_steps listener</code>. Then open a third terminal and inspect the living system: <code>ros2 topic list</code> shows <code>/chatter</code>, <code>ros2 topic echo /chatter</code> prints the messages, and <code>ros2 node list</code> shows both nodes. That inspection habit — ask the system what it is doing — is the single most useful debugging skill in robotics.</p>
+<h2>What to learn next</h2>
+<p>From here the natural order is: launch files, so one command starts your whole robot; TF2, so every sensor agrees on where things are; URDF, so you can describe a robot’s body; then simulation, navigation with Nav2, and manipulation. That is exactly the order we teach in the <a href="/courses">course library</a> — and because every path starts in simulation, you need no robot hardware to begin. The <a href="/paths/mobile-robots">Mobile Robots path</a> (coming soon) builds on these foundations, as does <a href="/paths/fleet-management">Fleet Management</a> for whole fleets of robots.</p>
+<p>ROS 2 rewards people who build small, inspect often, and break things on purpose to see the error. Write the talker and listener today; tomorrow, make the listener count the messages and complain if they stop. That is a watchdog — and real robots are full of them.</p>
+</div>
+<aside class="article-cta"><p class="eyebrow">Learn with the school</p>
+<h2>ROS 2, taught from scratch.</h2>
+<p>Membership is $2 for a year — every published path and course, lesson notes, code and instructor help. Your $2 also joins the hardware fund that buys real robots for learners who finish.</p>
+<div class="actions"><a class="btn btn-coral" href="/join" data-join>Join for $2/year</a><a class="btn btn-ghost" href="/courses">Browse the library</a></div></aside>
+<p class="blog-note"><a href="/blog">← All articles</a></p>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="in foot-in">
+    <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a><p>An online school for robotics and physical AI. You build the robot, write the code and teach it the task.</p>
+      <a class="foot-mail" href="mailto:contact@radianstudio.in">contact@radianstudio.in</a><p class="foot-social"><a href="https://www.linkedin.com/company/radianlabs-ai/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/radianlabsai/" rel="noopener">Instagram @radianlabsai</a></p></div>
+    <nav aria-label="Learning paths"><strong>Learning paths</strong><a href="/paths/physical-ai-engineering">Physical AI Engineering</a><a href="/paths/fleet-management">Fleet Management</a><a href="/paths/mobile-robots">Mobile Robots <span class="soon">Coming soon</span></a><a href="/paths/humanoids">Humanoids <span class="soon">Coming soon</span></a><a href="/courses">Course library</a></nav>
+    
+    <nav aria-label="School"><strong>The School</strong><a href="/about">About</a><a href="/blog">Blog</a><a href="/#pricing">Pricing</a><a href="/join" data-join>Join Radian Labs</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/contact">Contact</a><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  </div>
+  <div class="foot-word" aria-hidden="true">Radian Labs</div>
+  <div class="in foot-bar"><span>© <span data-year>2026</span> Radian Labs</span><span>Robotics · Software · AI</span></div>
+</footer>
+</body>
+</html>

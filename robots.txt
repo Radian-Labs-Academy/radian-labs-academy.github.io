@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radian-labs-academy.github.io/sitemap.xml
