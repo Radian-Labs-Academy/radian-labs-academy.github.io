@@ -263,3 +263,29 @@
     });
   }
 })();
+
+/* ============================================================
+   RADIAN LABS CONFIG — paste the Razorpay Payment Link here.
+   Example: const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/xxxx";
+   While empty, Join buttons lead to /join with an email waitlist.
+   ============================================================ */
+const RAZORPAY_PAYMENT_LINK = "";
+(function () {
+  document.querySelectorAll("[data-year]").forEach((e) => { e.textContent = new Date().getFullYear(); });
+  if (RAZORPAY_PAYMENT_LINK) {
+    document.querySelectorAll("[data-join]").forEach((a) => { a.href = RAZORPAY_PAYMENT_LINK; a.rel = "noopener"; });
+    document.querySelectorAll("[data-enrol-note],[data-waitlist]").forEach((e) => { e.hidden = true; });
+    document.querySelectorAll("[data-enrol-live]").forEach((e) => { e.hidden = false; });
+  }
+  const form = document.querySelector("[data-waitlist]");
+  if (form) form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const email = form.querySelector("input[type=email]").value.trim();
+    const msg = form.querySelector("[data-wait-msg]");
+    if (!email) return;
+    const subject = encodeURIComponent("Radian Labs — notify me when enrolment opens");
+    const body = encodeURIComponent("Please notify me when Radian Labs enrolment opens.\n\nMy email: " + email);
+    msg.textContent = "Opening your email app to confirm — just press send. We will email you once, when enrolment opens.";
+    window.location.href = "mailto:contact@radianstudio.in?subject=" + subject + "&body=" + body;
+  });
+})();
