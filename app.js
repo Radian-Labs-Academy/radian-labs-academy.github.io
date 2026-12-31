@@ -255,13 +255,6 @@
     }), { rootMargin: '120px' });
     clips.forEach((v) => seen.observe(v));
   }
-  // sections rise into view once
-  if (!calm && 'IntersectionObserver' in window) {
-    const rise = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll('main > section:not(.hero), main > .in > section, .closing').forEach((el) => {
-      if (el.getBoundingClientRect().top > window.innerHeight * .85) { el.classList.add('rv'); rise.observe(el); }
-    });
-  }
 })();
 
 /* ============================================================
