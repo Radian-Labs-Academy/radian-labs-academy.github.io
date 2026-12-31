@@ -260,14 +260,14 @@
 /* ============================================================
    RADIAN LABS CONFIG — paste the Razorpay Payment Link here.
    Example: const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/xxxx";
-   While empty, Join buttons lead to /join with an email waitlist.
+   Live since 31 Dec 2026. Join buttons go to Razorpay checkout.
    ============================================================ */
-const RAZORPAY_PAYMENT_LINK = "";
+const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/fpIihwQ";
 (function () {
   document.querySelectorAll("[data-year]").forEach((e) => { e.textContent = new Date().getFullYear(); });
   if (RAZORPAY_PAYMENT_LINK) {
     document.querySelectorAll("[data-join]").forEach((a) => { a.href = RAZORPAY_PAYMENT_LINK; a.rel = "noopener"; });
-    document.querySelectorAll("[data-enrol-note],[data-waitlist]").forEach((e) => { e.hidden = true; });
+    document.querySelectorAll("[data-waitlist]").forEach((e) => { e.hidden = true; });
     document.querySelectorAll("[data-enrol-live]").forEach((e) => { e.hidden = false; });
   }
   const form = document.querySelector("[data-waitlist]");
