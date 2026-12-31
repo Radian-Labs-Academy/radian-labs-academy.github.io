@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Management · Radian Labs</title>
+<meta name="description" content="Build a robot fleet from nothing, then manage it.">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in top-in">
+    <a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="/#courses" aria-current="page">Learning paths</a><a href="/courses">Course library</a><a href="/#pricing">Pricing</a>
+    </nav>
+    <div class="top-right">
+      
+      <a class="btn btn-coral btn-sm" href="/join"><span>Join<span class="join-price"> for $2</span><span class="join-period">/year</span></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wide">
+<section class="chead path-head" style="--cover:url('/media/fleet/cover.jpg')">
+  <div class="in">
+    <p class="crumbs"><a href="/courses">Course library</a> / Learning path</p>
+    <h1 class="display">Fleet Management</h1>
+    <p class="lead">Build a robot fleet from nothing, then manage it.</p>
+    
+    
+    
+    <div class="actions">
+      <a class="btn btn-coral" href="/videos/fm-series-film"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg>Watch a free lesson</a>
+      <a class="btn btn-ghost" href="#outline">View courses<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</section>
+<div class="in path-body">
+  <div class="overview">
+    <div>
+      <p class="eyebrow">The project</p><h2>Fleet Management in practice</h2><div class="prose"><p>The series is one long build. You import a single robot, give it a ROS 2 interface and make it navigate. Then you run many robots and see what goes wrong with no manager. You build the coordination yourself, lane by lane, before <strong>Open-RMF</strong> takes over on the lanes you drew. The same fleet then grows to hospitals, a four-storey mall and production deployments.</p></div>
+      <h2>What you’ll learn</h2>
+  <ul class="ticks"><li>Import a robot into Isaac Sim, connect it to ROS 2, map a building and navigate it with Nav2</li><li>Run many robots of different kinds on one site and measure what fails when nothing manages them</li><li>Build lanes, zone control, deadlock handling, path planning and task allocation by hand</li><li>Run Open-RMF on lanes you drew, then write fleet adapters, model sites and plan tasks in depth</li><li>Connect doors, lifts, workcells, dashboards, business systems and VDA 5050 fleets</li><li>Secure, monitor, test and scale a fleet deployment</li></ul>
+    </div>
+    <aside><section class="panel needs"><h3>About this path</h3><dl><div><dt>Level</dt><dd>Basic Linux and Python to advanced fleet engineering. No prior robotics, ROS 2 or Isaac Sim</dd></div><div><dt>Format</dt><dd>Four courses taken in order, each with its own capstone</dd></div><div><dt>Every chapter</dt><dd>A practical exercise, starting files, a reference solution, a quiz and a measurable pass mark</dd></div><div><dt>Sites</dt><dd>A warehouse, a hospital, a four-storey mall, an office and a small storeroom</dd></div><div><dt>Software</dt><dd>Isaac Sim 6.0, ROS 2 Jazzy, Nav2, Open-RMF, VDA 5050, Docker, Kubernetes</dd></div></dl></section><section class="panel needs"><h3>What you need</h3><dl><div><dt>Computer</dt><dd>Ubuntu with an NVIDIA graphics card. The small storeroom site runs on a card with 8 GB of memory</dd></div><div><dt>Robot</dt><dd>None. Every robot lab runs in Isaac Sim</dd></div><div><dt>You should know</dt><dd>Basic Linux and Python</dd></div></dl></section></aside>
+  </div>
+  <section class="outline" id="outline">
+    <div>
+      <h2>Courses in this path</h2>
+      <section id="part-0">
+        <h3 class="part">The series</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/build-a-fleet-from-scratch-robots-maps-lanes-and-open-rmf">
+    <span class="lnum">01</span>
+    <span class="ltitle"><strong>Build a Fleet from Scratch: Robots, Maps, Lanes and Open-RMF</strong><span>You finish with: one robot imported, connected and navigating; then many robots and many kinds; what fails with no manager; lanes, traffic rules, deadlock handling, doors and lifts built by hand; and Open-RMF running on lanes the learner drew.</span></span>
+    <span class="lside"><span class="chip chip-ok">Free preview</span>Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/open-rmf-in-depth-sites-traffic-adapters-and-tasks">
+    <span class="lnum">02</span>
+    <span class="ltitle"><strong>Open-RMF in Depth: Sites, Traffic, Adapters and Tasks</strong><span>You finish with: any facility modelled in depth, the traffic schedule understood from the inside, any robot brought under Open-RMF through its own adapter, and every kind of task planned and executed.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/applications-facilities-people-and-enterprise">
+    <span class="lnum">03</span>
+    <span class="ltitle"><strong>Applications, Facilities, People and Enterprise</strong><span>You finish with: the task workflows of five applications, a smart site with workcells, doors, lifts and people, dashboards and business systems on top, and VDA 5050 fleets underneath.</span></span>
+    <span class="lside">Advanced</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/industry-production-and-mastery">
+    <span class="lnum">04</span>
+    <span class="ltitle"><strong>Industry, Production and Mastery</strong><span>You finish with: industrial automation around the fleet, then a secured, networked, monitored, tested and scalable deployment, and the final capstone.</span></span>
+    <span class="lside">Advanced</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section>
+    </div>
+    
+  </section>
+  <div class="cta-strip"><h2>Get every course and community access</h2><a class="btn btn-coral" href="/join">Join for $2/year<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+
+<section class="band practical" id="sample">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Sample lesson</p>
+      <h2 class="display">See how it<br>is taught<span>.</span></h2>
+      <p class="lead">One robot, many robots, maps, lanes, traffic and Open-RMF, built by hand in Isaac Sim on five supplied sites, and taken as far as production deployments.</p>
+      <dl class="gives">
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM7 9l3 3-3 3m6 0h4"/></svg>Run the code</dt><dd>Install the course on your own computer. Follow the video and use the notes to check each command.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M8 11l4 4 9-10"/></svg>Test your work</dt><dd>Try the exercise, compare results and trace errors back to the line that caused them.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8m-8 4h5"/></svg>Ask on the lesson</dt><dd>Share what happened with an instructor and other learners.</dd></div>
+      </dl>
+    </div>
+    
+<div class="demo" data-demo>
+  <div class="demo-head"><img class="mark" src="/favicon.svg" alt="" width="34" height="34"><strong>Build a Fleet from Scratch: Robots, Maps, Lanes and Open-RMF</strong><a data-open-lesson href="/videos/fm-series-film">Open lesson<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  
+    <button class="demo-play" type="button" aria-label="Play The series in 74 seconds" hidden>
+      <img src="/media/fleet/series-film.jpg" alt="" loading="lazy">
+      <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg></span>
+    </button>
+    <video src="/media/fleet/series-film.mp4" aria-label="The series in 74 seconds" poster="/media/fleet/series-film.jpg" controls playsinline preload="none"></video>
+    <p class="demo-summary" aria-live="polite">One robot, then many, on a warehouse, a hospital and a mall: drawing lanes, coordinated traffic, a deadlock and its recovery.</p>
+    <p class="label">Sample</p>
+    <ul>
+      <li><a href="/videos/fm-series-film" data-preview="/media/fleet/series-film.mp4" data-poster="/media/fleet/series-film.jpg" data-summary="One robot, then many, on a warehouse, a hospital and a mall: drawing lanes, coordinated traffic, a deadlock and its recovery." aria-current="true">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg><span>The series in 74 seconds</span><time>1:14</time>
+      </a></li></ul>
+</div>
+  </div>
+</section></main>
+<section class="closing">
+  <video data-clip src="/media/c-humanoid.mp4" poster="/media/s-humanoid.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="in">
+    <p class="eyebrow">Radian Labs</p>
+    <h2>Build it.<br>Code it.<br><span>Teach it.</span></h2>
+    <div class="actions"><a class="btn btn-coral btn-lg" href="/join">Join for $2/year<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn btn-ghost btn-lg" href="/courses">Browse the library<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="in foot-in">
+    <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a><p>An online school for robotics and physical AI. You build the robot, write the code and teach it the task.</p>
+      <a class="foot-mail" href="mailto:contact@radianstudio.in">contact@radianstudio.in</a></div>
+    <nav aria-label="Learning paths"><strong>Learning paths</strong><a href="/paths/physical-ai-engineering">Physical AI Engineering</a><a href="/paths/fleet-management">Fleet Management</a><a href="/paths/mobile-robots">Mobile Robots</a><a href="/paths/humanoids">Humanoids</a><a href="/courses">Course library</a></nav>
+    
+    <nav aria-label="Membership"><strong>Membership</strong><a href="/#pricing">Pricing</a><a href="/join">Join Radian Labs</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/contact">Contact</a><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  </div>
+  <div class="foot-word" aria-hidden="true">Radian Labs</div>
+  <div class="in foot-bar"><span>© 2027 Radian Labs</span><span>Robotics · Software · AI</span></div>
+</footer>
+</body>
+</html>

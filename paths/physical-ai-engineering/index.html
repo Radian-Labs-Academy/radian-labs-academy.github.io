@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI Engineering · Radian Labs</title>
+<meta name="description" content="Start with no programming, robotics or AI experience. Finish by teaching a real robot arm a useful task of your own choice.">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in top-in">
+    <a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="/#courses" aria-current="page">Learning paths</a><a href="/courses">Course library</a><a href="/#pricing">Pricing</a>
+    </nav>
+    <div class="top-right">
+      
+      <a class="btn btn-coral btn-sm" href="/join"><span>Join<span class="join-price"> for $2</span><span class="join-period">/year</span></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wide">
+<section class="chead path-head" style="--cover:url('/media/s-teleop.jpg')">
+  <div class="in">
+    <p class="crumbs"><a href="/courses">Course library</a> / Learning path</p>
+    <h1 class="display">Physical AI Engineering</h1>
+    <p class="lead">Start with no programming, robotics or AI experience. Finish by teaching a real robot arm a useful task of your own choice.</p>
+    
+    
+    
+    <div class="actions">
+      <a class="btn btn-coral" href="/videos/pai-1-1"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg>Watch a free lesson</a>
+      <a class="btn btn-ghost" href="#outline">View courses<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</section>
+<div class="in path-body">
+  <div class="overview">
+    <div>
+      <p class="eyebrow">The project</p><h2>Physical AI Engineering in practice</h2><div class="prose"><p>The whole path follows one project: <strong>tidy-the-table</strong>. In the first lesson you watch a simulated arm put three blocks in a bin. That robot cheats: it is told where every block is and follows a fixed list of movements. Course by course you replace each shortcut with something real, until a real arm on your own desk tidies a real table using a behaviour it learned.</p></div>
+      <h2>What you’ll learn</h2>
+  <ul class="ticks"><li>Write Python that reads a robot&#39;s sensors and commands its motors in a sense–think–act loop.</li><li>Model noisy sensors, and train and judge machine-learning and neural-network models on robot data you recorded yourself.</li><li>Train a behaviour by trial and error (reinforcement learning) in simulation.</li><li>Turn a plain-language instruction into checked robot actions, find any named object in 3D, and build an agent that recovers from its own failures.</li><li>Make a mobile robot go where it is told in plain language.</li><li>Build, calibrate and drive a real SO-101 arm, and match it to its simulated twin.</li><li>Train policies by reinforcement learning and by imitation, fine-tune a vision-language-action model, and run each on the real arm.</li><li>Read current research on world models and generative simulation, and judge what is ready to use.</li></ul>
+    </div>
+    <aside><section class="panel needs"><h3>About this path</h3><dl><div><dt>Level</dt><dd>Beginner to advanced. No prior Python, robotics or AI</dd></div><div><dt>Format</dt><dd>Video lessons, written notes, hands-on labs, quizzes, part projects and a capstone on a real robot</dd></div><div><dt>Every lesson</dt><dd>The big picture, the concept from scratch, step by step, break it on purpose, recap, before you move on</dd></div><div><dt>Certificate</dt><dd>When every lesson is complete, every quiz is passed and the capstone is passed</dd></div></dl></section><section class="panel needs"><h3>What you need</h3><dl><div><dt>Computer</dt><dd>Ubuntu 24.04 (22.04 also works), 8 GB of memory, 5 GB of free disk space</dd></div><div><dt>Graphics card</dt><dd>Not needed until Part 3; then your own or one rented by the hour</dd></div><div><dt>Robot</dt><dd>One SO-101 arm from Part 3, the only hardware you buy</dd></div><div><dt>You should know</dt><dd>How to use a computer. Programming is taught as it is needed</dd></div></dl></section></aside>
+  </div>
+  <section class="outline" id="outline">
+    <div>
+      <h2>Courses in this path</h2>
+      <section id="part-0">
+        <h3 class="part">Part 0 · Getting Ready</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/welcome-to-physical-ai">
+    <span class="lnum">01</span>
+    <span class="ltitle"><strong>Welcome to Physical AI</strong><span>You can run the simulator, read and move the arm from Python, and explain what makes AI for robots different from AI for text.</span></span>
+    <span class="lside"><span class="chip chip-ok">Free preview</span>Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/robot-essentials-ros-2-and-the-maths-you-need">
+    <span class="lnum">02</span>
+    <span class="ltitle"><strong>Robot Essentials: ROS 2 and the Maths You Need</strong><span>You can read robot data from ROS 2 and reason about positions, rotations and joints.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section><section id="part-1">
+        <h3 class="part">Part 1 · AI Foundations for Robots</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/uncertainty-probability-for-robots">
+    <span class="lnum">03</span>
+    <span class="ltitle"><strong>Uncertainty: Probability for Robots</strong><span>You can model noisy sensors and combine uncertain evidence.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/classical-machine-learning-on-robot-data">
+    <span class="lnum">04</span>
+    <span class="ltitle"><strong>Classical Machine Learning on Robot Data</strong><span>You can train, evaluate and debug a basic model on data you recorded yourself.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/neural-networks-from-scratch">
+    <span class="lnum">05</span>
+    <span class="ltitle"><strong>Neural Networks from Scratch</strong><span>You can explain and implement the forward pass, backpropagation and the training loop.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/pytorch-for-roboticists">
+    <span class="lnum">06</span>
+    <span class="ltitle"><strong>PyTorch for Roboticists</strong><span>You can write a clean PyTorch training pipeline and run the model inside a ROS 2 node.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/data-augmentation-synthetic-data-and-domain-randomization">
+    <span class="lnum">07</span>
+    <span class="ltitle"><strong>Data: Augmentation, Synthetic Data, and Domain Randomization</strong><span>You can make a small robot dataset go further and judge whether it helped.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/reinforcement-learning-foundations">
+    <span class="lnum">08</span>
+    <span class="ltitle"><strong>Reinforcement Learning Foundations</strong><span>You can frame a robot task as a reinforcement-learning problem and train a value-based agent.</span></span>
+    <span class="lside">Beginner</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section><section id="part-2">
+        <h3 class="part">Part 2 · Language, Vision, Agents, and Navigation</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/running-ai-on-the-robot">
+    <span class="lnum">09</span>
+    <span class="ltitle"><strong>Running AI on the Robot</strong><span>You can shrink a model and run it on small on-board hardware within a time budget.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/generative-ai-and-language-models-for-robots">
+    <span class="lnum">10</span>
+    <span class="ltitle"><strong>Generative AI and Language Models for Robots</strong><span>You can use a language model to turn an instruction into safe, checked robot actions.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/modern-robot-perception">
+    <span class="lnum">11</span>
+    <span class="ltitle"><strong>Modern Robot Perception</strong><span>You can locate any named object in 3D without training a custom detector.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/ai-agents-for-robots">
+    <span class="lnum">12</span>
+    <span class="ltitle"><strong>AI Agents for Robots</strong><span>You can build an agent that plans, uses robot skills as tools, and recovers from failure.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/ai-navigation-for-mobile-robots">
+    <span class="lnum">13</span>
+    <span class="ltitle"><strong>AI Navigation for Mobile Robots</strong><span>You can make a mobile robot go where it is told in plain language, using learned perception on top of a standard navigation stack.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section><section id="part-3">
+        <h3 class="part">Part 3 · Robot Learning and Control</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/simulation-for-robot-learning">
+    <span class="lnum">14</span>
+    <span class="ltitle"><strong>Simulation for Robot Learning</strong><span>You can build a training environment and run it in parallel on a graphics card.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/meet-your-robot-build-calibrate-teleoperate">
+    <span class="lnum">15</span>
+    <span class="ltitle"><strong>Meet Your Robot: Build, Calibrate, Teleoperate</strong><span>You have a working, calibrated real SO-101 arm and can drive it safely.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/reinforcement-learning-for-control">
+    <span class="lnum">16</span>
+    <span class="ltitle"><strong>Reinforcement Learning for Control</strong><span>You can train a continuous-control policy in simulation and transfer it to hardware.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/imitation-learning">
+    <span class="lnum">17</span>
+    <span class="ltitle"><strong>Imitation Learning</strong><span>You can collect demonstrations and train a policy that copies a human skill.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/vision-language-action-models">
+    <span class="lnum">18</span>
+    <span class="ltitle"><strong>Vision-Language-Action Models</strong><span>You can fine-tune a vision-language-action model (VLA) on your own data and deploy it.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/two-arms-and-a-base-mobile-bimanual-manipulation">
+    <span class="lnum">19</span>
+    <span class="ltitle"><strong>Two Arms and a Base: Mobile Bimanual Manipulation</strong><span>You understand how the methods scale to two arms and a moving base.</span></span>
+    <span class="lside">Intermediate</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section><section id="part-4">
+        <h3 class="part">Part 4 · Frontier Topics</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/world-models">
+    <span class="lnum">20</span>
+    <span class="ltitle"><strong>World Models</strong><span>You can explain what a world model is and train a small one.</span></span>
+    <span class="lside">Advanced</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li>
+<li class="crow">
+  <a href="/courses/dreamdojo-generative-simulation-and-what-comes-next">
+    <span class="lnum">21</span>
+    <span class="ltitle"><strong>DreamDojo, Generative Simulation, and What Comes Next</strong><span>You can read current research and judge what is ready to use.</span></span>
+    <span class="lside">Advanced</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section><section id="part-5">
+        <h3 class="part">Capstone</h3>
+        <ol class="lessons lessons-card">
+<li class="crow">
+  <a href="/courses/capstone-teach-a-real-robot-a-useful-task">
+    <span class="lnum">22</span>
+    <span class="ltitle"><strong>Capstone: Teach a Real Robot a Useful Task</strong><span>You pick a task of your own and take it from an idea to a measured result on the real arm.</span></span>
+    <span class="lside">Advanced</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+</li></ol>
+      </section>
+    </div>
+    <nav class="part-nav" aria-label="Jump to part"><p class="label">Jump to part</p>
+      <a href="#part-0">Part 0 · Getting Ready<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#part-1">Part 1 · AI Foundations for Robots<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#part-2">Part 2 · Language, Vision, Agents, and Navigation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#part-3">Part 3 · Robot Learning and Control<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#part-4">Part 4 · Frontier Topics<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#part-5">Capstone<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </nav>
+  </section>
+  <div class="cta-strip"><h2>Get every course and community access</h2><a class="btn btn-coral" href="/join">Join for $2/year<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+<section class="band build">
+  <div class="in">
+    <div class="band-head"><div><p class="eyebrow">Physical AI Engineering</p><h2 class="display">What you will build<span>.</span></h2></div></div>
+    <ol class="buildline">
+      
+      <li><div class="shot"><video data-clip src="/media/c-code.mp4" poster="/media/s-code.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><b aria-hidden="true">01</b></div><h3>Write the loop</h3><p>Python that reads the robot’s sensors and moves its joints, first in simulation.</p></li>
+      <li><div class="shot"><video data-clip src="/media/c-train.mp4" poster="/media/s-train.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><b aria-hidden="true">02</b></div><h3>Train on your own data</h3><p>Models trained on data you recorded yourself, and judged by numbers.</p></li>
+      <li><div class="shot"><video data-clip src="/media/c-teleop.mp4" poster="/media/s-teleop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><b aria-hidden="true">03</b></div><h3>Show a real arm</h3><p>Build and calibrate an SO-101, drive it by hand and record demonstrations.</p></li>
+      <li><div class="shot"><video data-clip src="/media/c-arm.mp4" poster="/media/s-arm.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><b aria-hidden="true">04</b></div><h3>Let it work alone</h3><p>Run the learned behaviour on the real arm, measure it and fix what fails.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band practical" id="sample">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Sample lesson</p>
+      <h2 class="display">See how it<br>is taught<span>.</span></h2>
+      <p class="lead">From your first line of Python to a real arm on your desk doing a task it learned from you: sensing, machine learning, reinforcement and imitation learning, language and vision models.</p>
+      <dl class="gives">
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM7 9l3 3-3 3m6 0h4"/></svg>Run the code</dt><dd>Install the course on your own computer. Follow the video and use the notes to check each command.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M8 11l4 4 9-10"/></svg>Test your work</dt><dd>Try the exercise, compare results and trace errors back to the line that caused them.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8m-8 4h5"/></svg>Ask on the lesson</dt><dd>Share what happened with an instructor and other learners.</dd></div>
+      </dl>
+    </div>
+    
+<div class="demo" data-demo>
+  <div class="demo-head"><img class="mark" src="/favicon.svg" alt="" width="34" height="34"><strong>Welcome to Physical AI</strong><a data-open-lesson href="/videos/pai-1-1">Open lesson<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  
+    <button class="demo-play" type="button" aria-label="Play 1.1 Welcome" hidden>
+      <img src="/media/s-arm.jpg" alt="" loading="lazy">
+      <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg></span>
+    </button>
+    <video src="/media/pai/0-0.mp4" aria-label="1.1 Welcome" poster="/media/pai/0-0.jpg" controls playsinline preload="none"></video>
+    <p class="demo-summary" aria-live="polite">Say what the course builds, name its five parts in order, and describe how every lesson and lab works</p>
+    <p class="label">Sample</p>
+    <ul>
+      <li><a href="/videos/pai-1-1" data-preview="/media/pai/0-0.mp4" data-poster="/media/pai/0-0.jpg" data-summary="Say what the course builds, name its five parts in order, and describe how every lesson and lab works" aria-current="true">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2v12L14 8z" fill="currentColor"/></svg><span>1.1 Welcome</span><time>7:47</time>
+      </a></li></ul>
+</div>
+  </div>
+</section></main>
+<section class="closing">
+  <video data-clip src="/media/c-humanoid.mp4" poster="/media/s-humanoid.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="in">
+    <p class="eyebrow">Radian Labs</p>
+    <h2>Build it.<br>Code it.<br><span>Teach it.</span></h2>
+    <div class="actions"><a class="btn btn-coral btn-lg" href="/join">Join for $2/year<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn btn-ghost btn-lg" href="/courses">Browse the library<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="in foot-in">
+    <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a><p>An online school for robotics and physical AI. You build the robot, write the code and teach it the task.</p>
+      <a class="foot-mail" href="mailto:contact@radianstudio.in">contact@radianstudio.in</a></div>
+    <nav aria-label="Learning paths"><strong>Learning paths</strong><a href="/paths/physical-ai-engineering">Physical AI Engineering</a><a href="/paths/fleet-management">Fleet Management</a><a href="/paths/mobile-robots">Mobile Robots</a><a href="/paths/humanoids">Humanoids</a><a href="/courses">Course library</a></nav>
+    
+    <nav aria-label="Membership"><strong>Membership</strong><a href="/#pricing">Pricing</a><a href="/join">Join Radian Labs</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/contact">Contact</a><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  </div>
+  <div class="foot-word" aria-hidden="true">Radian Labs</div>
+  <div class="in foot-bar"><span>© 2027 Radian Labs</span><span>Robotics · Software · AI</span></div>
+</footer>
+</body>
+</html>
