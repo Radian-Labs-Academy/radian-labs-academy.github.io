@@ -6,7 +6,9 @@
 <title>ROS 2 tutorial for beginners · Radian Labs Blog</title>
 <meta name="description" content="Learn ROS 2 from scratch: nodes, topics, services, actions and parameters, with a complete first publisher and subscriber in Python, explained line by line.">
 <link rel="canonical" href="https://radian-labs-academy.github.io/blog/ros-2-tutorial-for-beginners/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:author" content="Siddharth U">
 <meta property="og:site_name" content="Radian Labs">
 <meta property="og:title" content="ROS 2 tutorial for beginners · Radian Labs Blog">
 <meta property="og:description" content="Learn ROS 2 from scratch: nodes, topics, services, actions and parameters, with a complete first publisher and subscriber in Python, explained line by line.">
@@ -104,7 +106,7 @@ def main():
     rclpy.shutdown()</code></pre>
 <p>Register both as entry points in the package’s <code>setup.py</code>, rebuild with <code>colcon build</code>, and run them in two terminals with <code>ros2 run first_steps talker</code> and <code>ros2 run first_steps listener</code>. Then open a third terminal and inspect the living system: <code>ros2 topic list</code> shows <code>/chatter</code>, <code>ros2 topic echo /chatter</code> prints the messages, and <code>ros2 node list</code> shows both nodes. That inspection habit — ask the system what it is doing — is the single most useful debugging skill in robotics.</p>
 <h2>What to learn next</h2>
-<p>From here the natural order is: launch files, so one command starts your whole robot; TF2, so every sensor agrees on where things are; URDF, so you can describe a robot’s body; then simulation, navigation with Nav2, and manipulation. That is exactly the order we teach in the <a href="/courses">course library</a> — and because every path starts in simulation, you need no robot hardware to begin. The <a href="/paths/mobile-robots">Mobile Robots path</a> (coming soon) builds on these foundations, as does <a href="/paths/fleet-management">Fleet Management</a> for whole fleets of robots.</p>
+<p>From here the natural order is: <a href="/blog/ros-2-launch-files-tutorial">launch files</a>, so one command starts your whole robot; TF2, so every sensor agrees on where things are; URDF, so you can describe a robot’s body; then simulation, navigation with Nav2, and manipulation. That is exactly the order we teach in the <a href="/courses">course library</a> — and because every path starts in simulation, you need no robot hardware to begin. The <a href="/paths/mobile-robots">Mobile Robots path</a> (coming soon) builds on these foundations, as does <a href="/paths/fleet-management">Fleet Management</a> for whole fleets of robots.</p>
 <p>ROS 2 rewards people who build small, inspect often, and break things on purpose to see the error. Write the talker and listener today; tomorrow, make the listener count the messages and complain if they stop. That is a watchdog — and real robots are full of them.</p>
 </div>
 <aside class="article-cta"><p class="eyebrow">Learn with the school</p>

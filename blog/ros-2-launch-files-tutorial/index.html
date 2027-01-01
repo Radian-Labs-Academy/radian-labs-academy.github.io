@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 launch file tutorial: start your whole robot with one command · Radian Labs Blog</title>
+<meta name="description" content="A practical ROS 2 launch file tutorial: start several nodes with one command, pass parameters and arguments, remap topics, and include other launch files — with complete Python examples.">
+<link rel="canonical" href="https://radian-labs-academy.github.io/blog/ros-2-launch-files-tutorial/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Radian Labs">
+<meta property="og:title" content="ROS 2 launch file tutorial: start your whole robot with one command">
+<meta property="og:description" content="Start several ROS 2 nodes with one command, pass parameters and arguments, remap topics, and include other launch files — complete Python examples, explained.">
+<meta property="og:url" content="https://radian-labs-academy.github.io/blog/ros-2-launch-files-tutorial/">
+<meta property="og:image" content="https://radian-labs-academy.github.io/media/intro-poster.jpg">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:author" content="Siddharth U">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf6ec">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 launch file tutorial: start your whole robot with one command","description":"Start several ROS 2 nodes with one command, pass parameters and arguments, remap topics, and include other launch files, with complete Python examples.","author":{"@type":"Person","name":"Siddharth U"},"publisher":{"@type":"Organization","name":"Radian Labs"},"datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://radian-labs-academy.github.io/blog/ros-2-launch-files-tutorial/","image":"https://radian-labs-academy.github.io/media/intro-poster.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://radian-labs-academy.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://radian-labs-academy.github.io/blog/"},{"@type":"ListItem","position":3,"name":"ROS 2 launch file tutorial","item":"https://radian-labs-academy.github.io/blog/ros-2-launch-files-tutorial/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in top-in">
+    <a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a>
+    <nav id="navigation" aria-label="Main"><a href="/#courses">Paths</a><a href="/courses">Courses</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/#pricing">Pricing</a><a href="/contact">Contact</a></nav>
+    <div class="top-right">
+      <a class="btn btn-coral btn-sm" href="/join" data-join><span>Join<span class="join-price"> for $2</span></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="border-top:0"><div class="in article-wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / <span aria-current="page">ROS 2 launch file tutorial</span></nav>
+<p class="post-meta"><time datetime="2027-01-01">1 January 2027</time><span class="post-cat">ROS 2</span><span>6 min read</span><span>By Siddharth U</span></p>
+<h1>ROS 2 launch file tutorial: start your whole robot with one command</h1>
+<p class="lead">In our <a href="/blog/ros-2-tutorial-for-beginners">ROS 2 tutorial for beginners</a> you started a talker and a listener in two terminals. A real robot may run fifty nodes. A launch file is how you start them all — with the right settings, in the right order of magnitude of effort: one command. This tutorial shows you how, properly.</p>
+<div class="prose">
+<h2>Why launch files exist</h2>
+<p>Every ROS 2 system is a collection of nodes: drivers, estimators, planners, controllers, visualisers. Starting them by hand is slow, error-prone and impossible to repeat exactly. A launch file is a small program that describes the system you want — which nodes, with which parameters, under which names, talking on which topics — and ROS 2 brings that description to life. It is the difference between a demo that works on your laptop and a robot anyone on your team can start.</p>
+<p>ROS 2 launch files are usually written in Python. That surprises people coming from ROS 1, where launch files were XML, but it is a gift: a launch file can compute paths, read arguments and make decisions, instead of merely listing tags.</p>
+<h2>Your first launch file</h2>
+<p>Inside your package, create a <code>launch</code> folder and a file called <code>talker_listener.launch.py</code>:</p>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    talker = Node(
+        package='first_steps',
+        executable='talker',
+        name='talker',
+        output='screen',
+    )
+    listener = Node(
+        package='first_steps',
+        executable='listener',
+        name='listener',
+        output='screen',
+    )
+    return LaunchDescription([talker, listener])</code></pre>
+<p>Three ideas carry the whole file. <code>generate_launch_description()</code> is the function ROS 2 calls; its name is fixed. Each <code>Node</code> action says which package and executable to run, what to name the node, and where its log output should go — <code>'screen'</code> while you are learning. And the <code>LaunchDescription</code> is simply the list of actions to perform.</p>
+<p>One step people forget: the launch folder must be installed with your package. In a Python package, add it to the <code>data_files</code> in <code>setup.py</code>:</p>
+<pre><code>data_files=[
+    ('share/ament_index/resource_index/packages',
+        ['resource/' + package_name]),
+    ('share/' + package_name, ['package.xml']),
+    ('share/' + package_name + '/launch', ['launch/talker_listener.launch.py']),
+],</code></pre>
+<p>Rebuild with <code>colcon build</code>, source the workspace, and run:</p>
+<pre><code>ros2 launch first_steps talker_listener.launch.py</code></pre>
+<p>Both nodes start together, their logs interleave in one terminal, and one Ctrl-C stops the whole system cleanly. That last point matters more than it sounds: a robot you cannot stop cleanly is a robot you will eventually chase across a lab.</p>
+<h2>Parameters: settings without recompiling</h2>
+<p>Launch files are where parameters earn their keep. Suppose your talker declares a <code>publish_rate</code> parameter. You can set it at launch time instead of editing code:</p>
+<pre><code>talker = Node(
+    package='first_steps',
+    executable='talker',
+    name='talker',
+    output='screen',
+    parameters=[{'publish_rate': 2.0}],
+)</code></pre>
+<p>As systems grow, parameters move into a YAML file so they can be reviewed and versioned like code:</p>
+<pre><code>talker:
+  ros__parameters:
+    publish_rate: 2.0</code></pre>
+<p>and the launch file passes the file path in <code>parameters=[config_path]</code>. One YAML file per robot configuration — simulation, bench, field — is a habit worth forming early. It is taught, with the reasoning behind it, in our <a href="/courses/robot-essentials-ros-2-and-the-maths-you-need">Robot Essentials: ROS 2 and the Maths You Need</a> course.</p>
+<h2>Launch arguments: one file, many robots</h2>
+<p>Hard-coding values means a new launch file for every variation. Launch arguments fix that. Declare an argument, then use its value where you need it:</p>
+<pre><code>from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    rate = LaunchConfiguration('publish_rate')
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'publish_rate', default_value='1.0',
+            description='How often the talker publishes, in Hz'),
+        Node(
+            package='first_steps',
+            executable='talker',
+            name='talker',
+            output='screen',
+            parameters=[{'publish_rate': rate}],
+        ),
+    ])</code></pre>
+<p>Now the same file serves every experiment:</p>
+<pre><code>ros2 launch first_steps talker_listener.launch.py publish_rate:=5.0</code></pre>
+<p>Run any launch file with <code>--show-args</code> and ROS 2 lists its arguments and defaults. Well-described arguments are documentation your future self will thank you for.</p>
+<h2>Remapping: rewiring topics at launch time</h2>
+<p>Sometimes a node publishes on <code>chatter</code> but your system expects <code>/robot/chatter</code>, or two identical sensors need distinct topic names. Remapping renames topics, services and actions without touching the node's code:</p>
+<pre><code>listener = Node(
+    package='first_steps',
+    executable='listener',
+    name='listener',
+    output='screen',
+    remappings=[('chatter', '/robot/chatter')],
+)</code></pre>
+<p>Remapping, namespaces and parameters together are how one well-written node becomes a reusable building block — the same driver running twice for two cameras, the same controller serving a simulated robot today and real hardware tomorrow. This composability is the quiet superpower of ROS 2, and it is why the <a href="/paths/physical-ai-engineering">Physical AI Engineering path</a> builds everything from small, launchable pieces.</p>
+<h2>Including other launch files</h2>
+<p>Large systems are assembled, not written in one file. A top-level launch file includes the launch files of its subsystems — sensors, navigation, manipulation — each maintained by whoever owns that subsystem:</p>
+<pre><code>from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from ament_index_python.packages import get_package_share_directory
+import os
+
+sensors = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+        os.path.join(
+            get_package_share_directory('my_robot_bringup'),
+            'launch', 'sensors.launch.py')),
+)</code></pre>
+<p>Notice <code>get_package_share_directory</code>: it finds installed files wherever the workspace lives, so launch files never contain absolute paths from one person's machine. If a launch file only works on its author's laptop, it is not finished.</p>
+<h2>Common mistakes, and how to see them</h2>
+<p>Four errors account for most launch-file frustration. First, forgetting the <code>data_files</code> entry, so ROS 2 cannot find the launch file after building. Second, editing the launch file in <code>src</code> but running the installed copy without rebuilding — use <code>colcon build --symlink-install</code> while developing so edits take effect immediately. Third, a typo in a package or executable name, which ROS 2 reports plainly if you read the first error rather than the last. Fourth, assuming nodes start in list order: launch actions start processes, but nodes discover each other asynchronously, so design nodes to wait gracefully for topics and services rather than relying on start order.</p>
+<p>When something misbehaves, inspect the living system exactly as in the beginners' tutorial: <code>ros2 node list</code>, <code>ros2 topic list</code>, <code>ros2 param list</code>. Launch files describe intent; the command-line tools show reality. Good roboticists compare the two.</p>
+<h2>Where this leads</h2>
+<p>With launch files you can now start a whole robot — simulated or real — with one command and a handful of arguments. The natural next steps are TF2, so every sensor agrees on where things are; URDF, so the robot's body is described in code; then simulation and Nav2 for navigation. That sequence, from first node to a robot that drives itself, is the spine of the <a href="/courses">Radian Labs course library</a>, and it prepares you for the <a href="/paths/mobile-robots">Mobile Robots path</a> (coming soon) and, at fleet scale, <a href="/paths/fleet-management">Fleet Management</a>.</p>
+<p>Try this today: take the talker and listener from the first tutorial, launch them together, then add a <code>publish_rate</code> argument and a remapping. Fifteen minutes of work, and you have used the four launch ideas — nodes, parameters, arguments, remappings — that ninety per cent of real systems are built from.</p>
+</div>
+<aside class="article-cta"><p class="eyebrow">Learn with the school</p>
+<h2>ROS 2, taught from scratch.</h2>
+<p>Membership is $699 for a year; founding members join for $2 for their first year — every published path and course, lesson notes, code and instructor help. Your founding $2 also joins the hardware fund that buys real robots for learners who finish.</p>
+<div class="actions"><a class="btn btn-coral" href="/join" data-join>Join as a founding member — $2</a><a class="btn btn-ghost" href="/courses">Browse the library</a></div></aside>
+<p class="blog-note"><a href="/blog">← All articles</a></p>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="in foot-in">
+    <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a><p>An online school for robotics and physical AI. You build the robot, write the code and teach it the task.</p>
+      <a class="foot-mail" href="mailto:contact@radianstudio.in">contact@radianstudio.in</a><p class="foot-social"><a href="https://www.linkedin.com/company/radianlabs-ai/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/radianlabsai/" rel="noopener">Instagram @radianlabsai</a></p></div>
+    <nav aria-label="Learning paths"><strong>Learning paths</strong><a href="/paths/physical-ai-engineering">Physical AI Engineering</a><a href="/paths/fleet-management">Fleet Management</a><a href="/paths/mobile-robots">Mobile Robots <span class="soon">Coming soon</span></a><a href="/paths/humanoids">Humanoids <span class="soon">Coming soon</span></a><a href="/courses">Course library</a></nav>
+    <nav aria-label="School"><strong>The School</strong><a href="/about">About</a><a href="/blog">Blog</a><a href="/#pricing">Pricing</a><a href="/join" data-join>Join Radian Labs</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/contact">Contact</a><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  </div>
+  <div class="foot-word" aria-hidden="true">Radian Labs</div>
+  <div class="in foot-bar"><span>© <span data-year>2026</span> Radian Labs</span><span>Robotics · Software · AI</span></div>
+</footer>
+</body>
+</html>
