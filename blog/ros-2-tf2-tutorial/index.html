@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 TF2 tutorial: coordinate frames and transforms, explained · Radian Labs Blog</title>
+<meta name="description" content="A practical ROS 2 TF2 tutorial: coordinate frames, map, odom and base_link, static transforms, tf2_echo, and looking up transforms in Python without extrapolation errors.">
+<link rel="canonical" href="https://radian-labs-academy.github.io/blog/ros-2-tf2-tutorial/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Radian Labs">
+<meta property="og:title" content="ROS 2 TF2 tutorial: coordinate frames and transforms, explained">
+<meta property="og:description" content="A practical ROS 2 TF2 tutorial: coordinate frames, map, odom and base_link, static transforms, tf2_echo, and looking up transforms in Python without extrapolation errors.">
+<meta property="og:url" content="https://radian-labs-academy.github.io/blog/ros-2-tf2-tutorial/">
+<meta property="og:image" content="https://radian-labs-academy.github.io/media/intro-poster.jpg">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:author" content="Siddharth U">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf6ec">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 TF2 tutorial: coordinate frames and transforms, explained", "description": "A practical ROS 2 TF2 tutorial: coordinate frames, map, odom and base_link, static transforms, tf2_echo, and looking up transforms in Python without extrapolation errors.", "author": {"@type": "Person", "name": "Siddharth U"}, "publisher": {"@type": "Organization", "name": "Radian Labs"}, "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": "https://radian-labs-academy.github.io/blog/ros-2-tf2-tutorial/", "image": "https://radian-labs-academy.github.io/media/intro-poster.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://radian-labs-academy.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://radian-labs-academy.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "ROS 2 TF2 tutorial", "item": "https://radian-labs-academy.github.io/blog/ros-2-tf2-tutorial/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is TF2 in ROS 2?", "acceptedAnswer": {"@type": "Answer", "text": "TF2 is the ROS 2 library that tracks where every part of a robot is over time. It records the transform between coordinate frames, such as map, odom, base_link and a camera frame, so any node can ask where one frame was relative to another at a given moment."}}, {"@type": "Question", "name": "What is the difference between map, odom and base_link?", "acceptedAnswer": {"@type": "Answer", "text": "base_link is fixed to the robot body. odom is a locally smooth frame that drifts over time and is used for control. map is globally consistent but can jump when localisation corrects itself. The usual chain is map to odom to base_link."}}, {"@type": "Question", "name": "Why does TF2 say extrapolation into the future?", "acceptedAnswer": {"@type": "Answer", "text": "That error means you asked for a transform at a time TF2 has not received yet, often because clocks differ between machines or a sensor timestamp is ahead of the transform data. Ask for the latest available transform, check clock synchronisation, and make sure every frame is actually being published."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in top-in">
+    <a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a>
+    <nav id="navigation" aria-label="Main"><a href="/#courses">Paths</a><a href="/courses">Courses</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/#pricing">Pricing</a><a href="/contact">Contact</a></nav>
+    <div class="top-right">
+      <a class="btn btn-coral btn-sm" href="/join" data-join><span>Join<span class="join-price"> for $2</span></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="border-top:0"><div class="in article-wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / <span aria-current="page">ROS 2 TF2 tutorial</span></nav>
+<p class="post-meta"><time datetime="2027-01-02">2 January 2027</time><span class="post-cat">ROS 2</span><span>7 min read</span><span>By Siddharth U</span></p>
+<h1>ROS 2 TF2 tutorial: coordinate frames and transforms, explained</h1>
+<p class="lead">Your camera sees an obstacle half a metre ahead. Ahead of what — the camera, the robot, or the room? Every robot measurement is meaningless until you can answer that question. TF2 is the part of ROS 2 that answers it, continuously, for every sensor and joint on the machine. In our <a href="/blog/ros-2-tutorial-for-beginners">ROS 2 tutorial for beginners</a> nodes learnt to talk; here they learn where things are.</p>
+<div class="prose">
+<h2>What a coordinate frame actually is</h2>
+<p>A coordinate frame is a named point of view: an origin, plus three axes saying which way is forwards, left and up from that origin. A transform is the relationship between two frames — how far you must translate, and how far you must rotate, to get from one point of view to the other. TF2 records those relationships over time, in a tree, so that any node can ask a question such as: where was the camera, relative to the map, when this image was taken?</p>
+<p>That last phrase, <em>when this image was taken</em>, is the whole point. A moving robot has a different pose every instant, so a transform without a timestamp is only half an answer. TF2 keeps a short history of each transform and interpolates between samples, which is why it can place a measurement taken a fraction of a second ago into the frame you need now.</p>
+<h2>The frames every mobile robot has</h2>
+<p>Most ROS 2 robots, from a small differential-drive base to a warehouse vehicle, share the same skeleton of frames, standardised in REP 105:</p>
+<ul>
+<li><code>map</code> — fixed to the world. Globally consistent over long distances, but it can jump when localisation corrects its estimate, so controllers should not chase it directly.</li>
+<li><code>odom</code> — also fixed to the world, but locally smooth. It drifts slowly as wheel encoders and inertial sensors accumulate error, yet it never jumps, which makes it the right frame for smooth control.</li>
+<li><code>base_link</code> — fixed to the robot body, usually at its centre of rotation. Everything mounted on the robot is described relative to this frame.</li>
+<li>Sensor frames such as <code>camera_link</code>, <code>laser_link</code> or <code>imu_link</code> — fixed to each device, at the position where it is physically bolted on.</li>
+</ul>
+<p>The chain is <code>map → odom → base_link → camera_link</code>. Each arrow is one transform, published by whoever knows it best: localisation publishes <code>map → odom</code>, odometry publishes <code>odom → base_link</code>, and the robot description publishes the fixed sensor mounts. No single node knows everything; TF2 composes the chain. This division of labour is exactly the composability you met in the <a href="/blog/ros-2-launch-files-tutorial">ROS 2 launch file tutorial</a>, applied to geometry.</p>
+<h2>Publishing a fixed transform</h2>
+<p>Sensor mounts do not move relative to the body, so they are published once as static transforms. For a quick experiment, ROS 2 ships a command-line publisher. This places a camera 20 centimetres ahead of <code>base_link</code> and 30 centimetres above it, with no rotation:</p>
+<pre><code>ros2 run tf2_ros static_transform_publisher \
+  --x 0.2 --y 0.0 --z 0.3 \
+  --roll 0.0 --pitch 0.0 --yaw 0.0 \
+  --frame-id base_link --child-frame-id camera_link</code></pre>
+<p>Read it as a sentence: <em>to express points from <code>camera_link</code> in <code>base_link</code>, move 0.2 metres forwards and 0.3 metres up.</em> Getting that direction backwards is the most common beginner error, and it produces a robot that confidently avoids obstacles on the wrong side. In a real project these numbers belong in the URDF robot description, measured from the hardware, not typed into a terminal — but the meaning is identical.</p>
+<h2>Asking TF2 questions from the terminal</h2>
+<p>Before writing code, learn the two inspection tools. To watch one transform live:</p>
+<pre><code>ros2 run tf2_ros tf2_echo base_link camera_link</code></pre>
+<p>This prints the translation and rotation between the frames, updating as they move. To see the whole tree at once — every frame, its parent, and how often it is updated:</p>
+<pre><code>ros2 run tf2_tools view_frames</code></pre>
+<p>That produces a PDF diagram of the frame tree. When a system misbehaves, this diagram is usually where the truth is: a missing frame, two parents fighting over one child, or a transform updating far more slowly than expected. Each frame must have exactly one parent at any moment; a tree with a loop or a second parent is not a tree, and TF2 will not rescue you from it.</p>
+<h2>Looking up a transform in Python</h2>
+<p>Inside a node, the pattern is always the same: create a buffer, attach a listener that fills it from the <code>/tf</code> and <code>/tf_static</code> topics, then look up what you need.</p>
+<pre><code>from rclpy.duration import Duration
+from tf2_ros import Buffer, TransformListener, LookupException
+
+# inside your node's __init__:
+self.tf_buffer = Buffer()
+self.tf_listener = TransformListener(self.tf_buffer, self)
+
+# when you need the camera pose in the map frame:
+try:
+    t = self.tf_buffer.lookup_transform(
+        'map', 'camera_link',
+        rclpy.time.Time(),          # latest available
+        timeout=Duration(seconds=1.0))
+    x = t.transform.translation.x
+    y = t.transform.translation.y
+    q = t.transform.rotation        # a quaternion: x, y, z, w
+except LookupException as e:
+    self.get_logger().warn(f'No transform yet: {e}')</code></pre>
+<p>Three details matter. First, <code>rclpy.time.Time()</code> asks for the latest transform TF2 has; passing a sensor message's own timestamp asks where things were when that measurement was taken, which is usually what perception code wants. Second, the timeout gives TF2 a chance to receive data instead of failing instantly at start-up. Third, rotation arrives as a quaternion, not as roll, pitch and yaw. Quaternions avoid the singularities of Euler angles, but they must be normalised and they are not angles you can average naively — convert deliberately, using a library, when you need headings for display.</p>
+<h2>The errors everyone meets</h2>
+<p><strong>Extrapolation into the future.</strong> You asked for a transform at a time TF2 has not seen yet. The usual causes are unsynchronised clocks between computers, a sensor stamping messages with its own clock, or simply asking before any data has arrived. Check clock synchronisation first; it is astonishing how often that is the real bug.</p>
+<p><strong>Extrapolation into the past.</strong> The transform you want is older than the history TF2 keeps, which is ten seconds by default. This appears when processing recorded data slowly, or when a node blocks for a long time and then asks about an old message.</p>
+<p><strong>Frame does not exist.</strong> Nobody is publishing that frame, or its name differs by a slash or a namespace prefix. Run <code>view_frames</code> and compare names character by character. In multi-robot systems, namespaces turn <code>base_link</code> into <code>robot1/base_link</code>, and lookups must use the full name.</p>
+<p><strong>Everything works, but rotated.</strong> A sensor frame whose axes follow a camera convention — z forwards, x right, y down — being treated as a body convention of x forwards, y left, z up. The transform is faithfully publishing a rotation you did not expect. Read the driver documentation for its frame convention before debugging your own code.</p>
+<h2>Where this leads</h2>
+<p>TF2 is the quiet foundation under almost everything else in ROS 2. Nav2 plans in the <code>map</code> frame and controls in <code>odom</code>. SLAM estimates <code>map → odom</code>. A robot arm's gripper pose, a humanoid's foot placement, a fleet manager's shared map — all of them are frame trees with different names. If you understand transforms, timestamps and the one-parent rule, you understand the geometry every later topic assumes. That is why frames come early in <a href="/courses/robot-essentials-ros-2-and-the-maths-you-need">Robot Essentials: ROS 2 and the Maths You Need</a>, before navigation or manipulation, and why the <a href="/paths/physical-ai-engineering">Physical AI Engineering path</a> treats geometry as a first-class skill rather than a footnote. The <a href="/paths/mobile-robots">Mobile Robots path</a> is coming soon and builds directly on this material.</p>
+<p>Try this today: publish the static camera transform above, echo it back, draw the frame tree, then change the yaw to 1.57 radians and watch the rotation change. Fifteen minutes, and TF2 stops being magic and becomes bookkeeping you control.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is TF2 in ROS 2?</h3>
+<p>TF2 is the ROS 2 library that tracks where every part of a robot is over time. It records the transform between coordinate frames, such as map, odom, base_link and a camera frame, so any node can ask where one frame was relative to another at a given moment.</p>
+<h3>What is the difference between map, odom and base_link?</h3>
+<p>base_link is fixed to the robot body. odom is a locally smooth frame that drifts over time and is used for control. map is globally consistent but can jump when localisation corrects itself. The usual chain is map to odom to base_link.</p>
+<h3>Why does TF2 say extrapolation into the future?</h3>
+<p>That error means you asked for a transform at a time TF2 has not received yet, often because clocks differ between machines or a sensor timestamp is ahead of the transform data. Ask for the latest available transform, check clock synchronisation, and make sure every frame is actually being published.</p>
+</div>
+<aside class="article-cta"><p class="eyebrow">Learn with the school</p>
+<h2>ROS 2, taught from scratch.</h2>
+<p>Membership is $699 for a year; founding members join for $2 for their first year — every published path and course, lesson notes, code, live online workshops twice a month and weekly interaction with the instructor. Courses are rolling out part by part.</p>
+<div class="actions"><a class="btn btn-coral" href="/join" data-join>Join as a founding member — $2</a><a class="btn btn-ghost" href="/courses">Browse the library</a></div></aside>
+<p class="blog-note"><a href="/blog">← All articles</a></p>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="in foot-in">
+    <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/favicon.svg" alt="" width="34" height="34">Radian Labs</a><p>An online school for robotics and physical AI. You build the robot, write the code and teach it the task.</p>
+      <a class="foot-mail" href="mailto:contact@radianstudio.in">contact@radianstudio.in</a><p class="foot-social"><a href="https://www.linkedin.com/company/radianlabs-ai/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/radianlabsai/" rel="noopener">Instagram @radianlabsai</a></p></div>
+    <nav aria-label="Learning paths"><strong>Learning paths</strong><a href="/paths/physical-ai-engineering">Physical AI Engineering</a><a href="/paths/fleet-management">Fleet Management</a><a href="/paths/mobile-robots">Mobile Robots <span class="soon">Coming soon</span></a><a href="/paths/humanoids">Humanoids <span class="soon">Coming soon</span></a><a href="/courses">Course library</a></nav>
+    <nav aria-label="School"><strong>The School</strong><a href="/about">About</a><a href="/blog">Blog</a><a href="/#pricing">Pricing</a><a href="/join" data-join>Join Radian Labs</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/contact">Contact</a><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  </div>
+  <div class="foot-word" aria-hidden="true">Radian Labs</div>
+  <div class="in foot-bar"><span>© <span data-year>2026</span> Radian Labs</span><span>Robotics · Software · AI</span></div>
+</footer>
+</body>
+</html>
